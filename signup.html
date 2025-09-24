@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signup</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <section class="controls" style="max-width:560px;margin:40px auto 0;grid-template-columns:1fr;">
+    <h2 style="margin:0 0 8px 0;">Create Account</h2>
+    <div class="field-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="field-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+    </div>
+    <div class="actions">
+      <button id="signupBtn">Create Account</button>
+      <a class="secondary" href="/login" style="display:inline-block;padding:10px 14px;border:1px solid #374151;border-radius:8px;text-decoration:none;color:inherit;">Go to Login</a>
+    </div>
+    <div id="msg" style="color:#9ca3af"></div>
+  </section>
+
+  <script>
+    const btn = document.getElementById('signupBtn');
+    const msg = document.getElementById('msg');
+    btn.addEventListener('click', async ()=>{
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if(password.length < 8){ msg.textContent = 'Password must be at least 8 characters.'; return; }
+      msg.textContent = 'Creating account…';
+      try{
+        const res = await fetch('/api/signup', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.error || 'Signup failed');
+        localStorage.setItem('auth_token', data.token);
+        msg.textContent = 'Account created! Redirecting…';
+        setTimeout(()=>{ window.location.href = '/index.html'; }, 600);
+      }catch(e){ msg.textContent = e.message; }
+    });
+  </script>
+</body>
+<!-- Reuses global styles from style.css -->
+</html>
+
+

@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "lybJlKASjQOkUXtzHozlg",
+      "email": "tarakkrishnachidpothu@gmail.com",
+      "password_hash": "$2a$12$ZP7Eqt0CTeKlJrQVE1rCYuS3wC.HCwew5ozQ9NLQ7VFkf3f3aXLFa",
+      "created_at": "2025-09-23T17:26:40.035Z"
+    }
+  ],
+  "trips": [
+    {
+      "id": "N_qGfbvagALiZp-JZmsNM",
+      "user_id": "lybJlKASjQOkUXtzHozlg",
+      "started_at": "2025-09-23T17:26:58.730Z",
+      "ended_at": "2025-09-23T17:28:57.547Z",
+      "meters": 0,
+      "created_at": "2025-09-23T17:28:57.563Z"
+    }
+  ]
+}
